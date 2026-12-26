@@ -1,0 +1,15 @@
+name: simulation
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Compile
+        run: iverilog -g2005 -Wall -Wno-timescale -o multiplier.vvp src/*.v sim/multiplier_tb.v
+      - name: Simulate
+        run: vvp -N multiplier.vvp
